@@ -1,0 +1,849 @@
+/* Core Lookbook Styles */
+.lookbook {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background: #1a1a1a;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.pagesContainer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 2000px; /* Moved from .lookbook for better context */
+}
+
+.page {
+  position: absolute;
+  width: 80vw;
+  max-width: 1200px;
+  height: 85vh;
+  max-height: 800px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  display: none; /* Hide all pages by default */
+  overflow: hidden;
+  will-change: transform; /* Hardware acceleration hint */
+}
+
+.page.active {
+  display: flex; /* Show only the active page */
+  z-index: 10; /* Ensure active page is on top */
+}
+
+/* Spread pages (2 trang cạnh nhau) */
+.page.spread {
+  flex-direction: row;
+}
+
+.page.spread .leftPage,
+.page.spread .rightPage {
+  flex: 1;
+  padding: 4vh 3vw; /* Reduced padding to be responsive */
+  display: flex;
+  flex-direction: column;
+}
+
+.page.spread .leftPage {
+  border-right: 1px solid #eee;
+}
+
+/* Single page (cover, back cover) */
+.page.single {
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px;
+  text-align: center;
+}
+
+/* Progress Bar */
+.progressBar {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 300px;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+  z-index: 100;
+  transition: height 0.3s ease;
+}
+
+.progressBar:hover {
+  height: 6px;
+}
+
+.progressFill {
+  height: 100%;
+  background: linear-gradient(90deg, #00d4ff, #0099cc);
+  border-radius: 2px;
+  transition: width 0.5s ease;
+}
+
+/* Sound Toggle */
+.soundToggle {
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  width: 50px;
+  height: 50px;
+  border: none;
+  background: rgba(0, 0, 0, 0.5);
+  color: white;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  z-index: 100;
+  transition: all 0.3s ease;
+}
+
+.soundToggle:hover {
+  background: rgba(0, 0, 0, 0.7);
+  transform: scale(1.1);
+}
+
+/* Typography */
+.title {
+  font-size: 2rem; /* Reduced font size */
+  font-weight: 700;
+  margin-bottom: 1.5rem; /* Reduced margin */
+  color: #1a1a1a;
+  line-height: 1.2;
+}
+
+.subtitle {
+  font-size: 1.2rem; /* Reduced font size */
+  font-weight: 600;
+  margin-bottom: 1rem; /* Reduced margin */
+  color: #333;
+}
+
+.body {
+  font-size: 0.9rem; /* Reduced font size */
+  line-height: 1.5; /* Adjusted line height */
+  color: #555;
+  margin-bottom: 0.8rem; /* Reduced margin */
+}
+
+.highlight {
+  color: #00d4ff;
+  font-weight: 600;
+}
+
+/* Enhanced Responsive Design */
+@media (max-width: 1024px) {
+  .page {
+    width: 90vw;
+    height: 80vh;
+  }
+  
+  .page.spread .leftPage,
+  .page.spread .rightPage {
+    padding: 40px;
+  }
+  
+  .page.single {
+    padding: 40px;
+  }
+  
+  .progressBar {
+    width: 250px;
+  }
+  
+  .soundToggle {
+    width: 45px;
+    height: 45px;
+    top: 20px;
+    right: 20px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pagesContainer {
+    perspective: none; /* Disable 3D perspective on mobile */
+  }
+
+  .page {
+    width: 100vw;
+    height: 100vh;
+    border-radius: 0;
+    box-shadow: none;
+    /* Use a single page view instead of spread */
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* On mobile, we show one "sub-page" at a time */
+  .page.spread .leftPage,
+  .page.spread .rightPage {
+    display: none; /* Hide both by default */
+    width: 100%;
+    height: 100%;
+    padding: 4vh 5vw;
+  }
+
+  /* Logic in the component will add this class to show the correct page */
+  .page.spread .showOnMobile {
+    display: flex;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .subtitle {
+    font-size: 1.25rem;
+  }
+  
+  .progressBar {
+    width: 200px;
+    bottom: 15px;
+  }
+  
+  .soundToggle {
+    width: 40px;
+    height: 40px;
+    top: 15px;
+    right: 15px;
+  }
+  
+  /* Reduce animation intensity on mobile */
+  .interactive:hover {
+    transform: translateY(-2px) scale(1.01);
+  }
+  
+  .floating {
+    animation: none; /* Disable floating on mobile to save battery */
+  }
+}
+
+@media (max-width: 480px) {
+  .page {
+    width: 98vw;
+    height: 70vh;
+    margin: 0;
+  }
+  
+  .page.spread .leftPage,
+  .page.spread .rightPage {
+    padding: 20px;
+  }
+  
+  .page.single {
+    padding: 20px;
+  }
+  
+  .title {
+    font-size: 1.75rem;
+  }
+  
+  .subtitle {
+    font-size: 1.1rem;
+  }
+  
+  .body {
+    font-size: 0.9rem;
+  }
+  
+  .progressBar {
+    width: 150px;
+    height: 3px;
+    bottom: 10px;
+  }
+  
+  .soundToggle {
+    width: 35px;
+    height: 35px;
+    top: 10px;
+    right: 10px;
+  }
+  
+  /* Disable expensive animations on small screens */
+  .shimmer::before,
+  .ripple::after {
+    display: none;
+  }
+  
+  .pulse {
+    animation: none;
+  }
+}
+
+/* Touch-friendly improvements */
+@media (max-width: 768px) and (pointer: coarse) {
+  .soundToggle {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  
+  .progressBar {
+    height: 8px;
+    cursor: pointer;
+  }
+  
+  .progressBar:hover {
+    height: 10px;
+  }
+  
+  /* Larger touch targets */
+  .interactive {
+    padding: 8px;
+  }
+}
+
+/* Animation states */
+.page.flipping {
+  pointer-events: none;
+}
+
+/* Enhanced Micro-interactions */
+.interactive {
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.interactive:hover {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 10px 30px rgba(0, 212, 255, 0.25);
+}
+
+.interactive::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+  transition: left 0.6s ease;
+  pointer-events: none;
+}
+
+.interactive:hover::before {
+  left: 100%;
+}
+
+/* Ripple Effect */
+.ripple {
+  position: relative;
+  overflow: hidden;
+}
+
+.ripple::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(0, 212, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s ease, height 0.6s ease;
+}
+
+.ripple:active::after {
+  width: 300px;
+  height: 300px;
+}
+
+/* Enhanced Page Transitions */
+.pageTransition {
+  animation: pageSlideIn 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@keyframes pageSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(100px) rotateY(-15deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) rotateY(0);
+  }
+}
+
+/* Floating Animation */
+.floating {
+  animation: floating 3s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+
+/* Pulse Animation */
+.pulse {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.05); }
+  100% { transform: scale(1); }
+}
+
+/* Shimmer Effect */
+.shimmer {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+/* Cover Page Specific Styles */
+.coverPage {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #1a1a1a; /* Charcoal black */
+  background-image: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 80" width="80" height="80"%3E%3Crect fill="%23222" width="80" height="80"/%3E%3Cg fill-opacity="0.1"%3E%3Crect x="0" y="0" width="1" height="1" fill="%23fff"/%3E%3Crect x="1" y="1" width="1" height="1" fill="%23fff"/%3E%3C/g%3E%3C/svg%3E');
+  color: white;
+}
+
+.coverContent {
+  text-align: center;
+  padding: 2rem;
+}
+
+.logo {
+  font-size: 5rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  color: #e0e0e0;
+  text-shadow: 
+    -1px -1px 1px rgba(255,255,255,0.1), 
+    1px 1px 1px rgba(0,0,0,0.5),
+    0 0 10px rgba(0,0,0,0.5);
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.coverTitle {
+  font-size: 2.5rem;
+  font-weight: 600;
+  color: #f5f5f5;
+  margin-bottom: 1rem;
+}
+
+.coverSlogan {
+  font-size: 1.2rem;
+  color: #00d4ff;
+  font-style: italic;
+  letter-spacing: 0.05em;
+}
+/* Table of Contents Page Styles */
+.tocPage {
+  background: #f8f9fa; /* Light gray background for a premium paper feel */
+}
+
+.pageTitle {
+  font-size: 2.5rem; /* Reduced font size */
+  font-weight: 700;
+  color: #343a40;
+  margin-bottom: 2rem; /* Reduced margin */
+  text-align: left;
+  width: 100%;
+}
+
+.tocList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  width: 100%;
+}
+
+.tocItem {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 1.5rem;
+  font-size: 1.1rem;
+}
+
+.tocText {
+  color: #495057;
+  font-weight: 500;
+}
+
+.tocDots {
+  flex-grow: 1;
+  border-bottom: 2px dotted #ced4da;
+  margin: 0 0.5rem;
+  transform: translateY(-4px);
+}
+
+.tocPageNum {
+  color: #343a40;
+  font-weight: 600;
+}
+/* Letter Page Styles */
+.letterPage {
+  background: #fdfdfd;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.letterBody {
+  font-family: var(--font-lora), serif; /* Classic serif font for readability */
+  font-size: 0.9rem; /* Further reduced font size */
+  line-height: 1.6; /* Further adjusted line height */
+  color: #333;
+}
+
+.letterBody p {
+  margin-bottom: 1em; /* Reduced paragraph spacing */
+}
+
+.signatureBlock {
+  text-align: left;
+  margin-top: 2rem;
+}
+
+.signatureName {
+  font-family: var(--font-dancing-script), cursive; /* Elegant handwriting font */
+  font-size: 2.5rem;
+  color: #0056b3; /* A nice blue ink color */
+  margin-bottom: 0.5rem;
+}
+
+.signatureTitle {
+  font-size: 1rem;
+  color: #555;
+  font-style: italic;
+}
+/* Core Values Page Styles */
+.coreValuesPage {
+  background: #fff;
+}
+
+.valuesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.valueCard {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.valueCard:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.1);
+}
+
+.valueName {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #00d4ff;
+  margin-bottom: 0.75rem;
+}
+
+.valueDescription {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #495057;
+}
+/* Services Page Styles */
+.servicesPage {
+  background: #fff;
+  align-items: flex-start;
+}
+
+.pageIntro {
+  font-size: 1.1rem;
+  color: #6c757d;
+  margin-bottom: 2rem;
+  width: 100%;
+}
+
+.servicesGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.serviceCard {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  border: 1px solid #e9ecef;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.serviceIcon {
+  width: 50px;
+  height: 50px;
+  background: #e8f4fd;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #00d4ff;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+}
+
+.serviceCard:hover .serviceIcon {
+  transform: scale(1.15);
+}
+
+.serviceName {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 0.75rem;
+}
+
+.serviceSolution {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #495057;
+}
+/* Process Page Styles */
+.processPage {
+  background: #fff;
+}
+
+.processFlow {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+}
+
+.processStep {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  border-left: 4px solid #00d4ff;
+  position: relative;
+}
+
+.stepNumber {
+  position: absolute;
+  top: -15px;
+  left: -25px;
+  width: 50px;
+  height: 50px;
+  background: #00d4ff;
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  font-weight: 700;
+  border: 4px solid white;
+}
+
+.stepName {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 0.75rem;
+}
+
+.stepDescription {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #495057;
+}
+
+.processConnector {
+  width: 100%;
+  height: 30px; /* Reduced space between steps */
+  display: block;
+}
+
+.processLine {
+  stroke: #00d4ff;
+  stroke-width: 4;
+  stroke-dasharray: 500;
+  stroke-dashoffset: 500;
+}
+/* Case Study Page Styles */
+.caseStudyVisual {
+  background: linear-gradient(135deg, #00d4ff, #0099cc);
+  color: white;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 3rem;
+  background-size: cover;
+  background-position: center;
+}
+
+.caseStudyClient {
+  font-size: 3.5rem;
+  font-weight: 800;
+  text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+}
+
+.caseStudyProject {
+  font-size: 1.5rem;
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
+}
+
+.caseStudyContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem; /* Reduced gap */
+}
+
+.sectionTitle {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #343a40;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  border-bottom: 2px solid #00d4ff;
+  padding-bottom: 0.5rem;
+}
+
+.resultsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+}
+
+.resultCard {
+  background: #f8f9fa;
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+}
+
+.resultValue {
+  font-size: 3.5rem; /* Reduced font size */
+  font-weight: 800;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.resultDescription {
+  font-size: 0.85rem; /* Reduced font size */
+  color: #495057;
+}
+/* AI Power Page Styles */
+.aiPowerPage {
+  background: linear-gradient(135deg, #1a1a1a, #333);
+  color: white;
+}
+
+.featureCard {
+  margin-bottom: 1rem;
+  padding: 1rem;
+  background: rgba(0, 212, 255, 0.1);
+  border-radius: 8px;
+  border-left: 3px solid #00d4ff;
+}
+/* Case Studies Intro Page Styles */
+.caseStudiesIntroPage {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  text-align: center;
+  padding: 4rem;
+  background: linear-gradient(135deg, #1a1a1a 0%, #333 50%, #1a1a1a 100%);
+  color: white;
+}
+
+.introTitle {
+  font-size: 3.5rem;
+  font-weight: bold;
+  color: #00d4ff;
+  margin-bottom: 2rem;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.introText {
+  font-size: 1.5rem;
+  color: #ccc;
+  font-style: italic;
+  line-height: 1.6;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.introDecor {
+  margin-top: 3rem;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.introDecor > div {
+  height: 4px;
+  background: #00d4ff;
+  border-radius: 2px;
+}
+
+.introDecor > div:nth-child(1) { width: 60px; }
+.introDecor > div:nth-child(2) { width: 40px; background: rgba(0, 212, 255, 0.5); }
+.introDecor > div:nth-child(3) { width: 20px; background: rgba(0, 212, 255, 0.3); }
+
+/* Case Study Visual Page Styles */
+.visualOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(transparent, rgba(0,0,0,0.8));
+  padding: 3rem;
+  z-index: 1;
+}
+/* Story Page Specific Styles */
+.storyPage .subtitle {
+  font-size: 1.1rem;
+  margin-bottom: 0.8rem;
+}
+
+.storyPage .body {
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
